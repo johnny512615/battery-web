@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Car Battery Guide — Types, Price & Performance</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; line-height:1.5; margin:20px; color:#222; }
+    header { text-align:center; margin-bottom:20px; }
+    h1 { margin:0; font-size:1.6rem; }
+    p.lead { color:#555; margin-top:6px; }
+    table { width:100%; border-collapse:collapse; margin:16px 0; }
+    th, td { border:1px solid #ddd; padding:8px; text-align:left; vertical-align:top; }
+    th { background:#f6f8fb; }
+    tr:nth-child(even) { background:#fbfcfe; }
+    .badge { display:inline-block; padding:2px 8px; border-radius:12px; background:#eef; color:#114; font-size:0.85em; margin-right:6px; }
+    .note { font-size:0.95em; color:#444; background:#f7f7f9; padding:10px; border-left:4px solid #cde; }
+    .tips { margin-top:12px; }
+    footer { margin-top:20px; font-size:0.9em; color:#666; }
+    .filter { margin-bottom:10px; }
+    .hidden { display:none; }
+
+    /* Thumbnails & gallery */
+    .thumb {
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .thumb img {
+      width:120px;
+      height:72px;
+      object-fit:cover;
+      border-radius:6px;
+      border:1px solid #ccc;
+      cursor:pointer;
+      box-shadow:0 1px 2px rgba(0,0,0,0.06);
+    }
+    .thumb .type-name { font-weight:600; margin-left:6px; }
+
+    /* Modal */
+    #img-modal {
+      position:fixed; inset:0; display:none; align-items:center; justify-content:center;
+      background:rgba(0,0,0,0.7); z-index:9999; padding:20px;
+    }
+    #img-modal .modal-content {
+      max-width:950px; width:100%; background:#fff; border-radius:8px; overflow:hidden;
+      box-shadow:0 8px 30px rgba(0,0,0,0.5);
+    }
+    #img-modal img { width:100%; height:auto; display:block; }
+    #img-modal .caption { padding:12px; font-size:0.95rem; color:#222; }
+    #img-modal .close {
+      position:absolute; top:18px; right:22px; color:#fff; font-size:22px; cursor:pointer;
+      background:rgba(0,0,0,0.4); padding:6px 10px; border-radius:6px;
+    }
+
+    @media (min-width:700px){ th, td { padding:12px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Quick Car Battery Guide</h1>
+    <p class="lead">Common battery types, their typical price ranges, performance, pros & cons — simple and practical. Click thumbnails to enlarge images.</p>
+  </header>
+
+  <section>
+    <div class="filter">
+      <label for="search">Show type: </label>
+      <select id="search" onchange="filterType()">
+        <option value="all">All</option>
+        <option value="flooded">Flooded / Standard Lead-Acid</option>
+        <option value="mf">Sealed / Maintenance-Free (SLA)</option>
+        <option value="agm">AGM (Absorbent Glass Mat)</option>
+        <option value="gel">Gel</option>
+        <option value="efb">EFB (Enhanced Flooded)</option>
+        <option value="startstop">Start-Stop (AGM/EFB)</option>
+        <option value="deepcycle">Deep-Cycle</option>
+        <option value="lifepo4">LiFePO4 (Lithium Iron Phosphate)</option>
+      </select>
+    </div>
+
+    <table id="batt-table" aria-describedby="table-desc">
+      <caption id="table-desc" style="text-align:left;caption-side:top; font-weight:bold; margin-bottom:8px;">Battery types at a glance</caption>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Short description</th>
+          <th>Typical performance</th>
+          <th>Typical price range (USD)</th>
+          <th>Pros / Cons</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-type="flooded">
+          <td>
+            <div class="thumb">
+              <img src="https://picsum.photos/seed/flooded/400/240" alt="Flooded lead-acid car battery (thumbnail)" onclick="openModal(this.src, 'Flooded / Standard Lead-Acid — traditional wet cell with removable caps.')" />
+              <div class="type-name">Flooded / Standard Lead‑Acid</div>
+            </div>
+          </td>
+          <td>Traditional wet cell with removable caps. Common in older or basic vehicles.</td>
+          <td>CCA: ~300–800; Cycle life: ~200–400; Energy density: low</td>
+          <td>$40 – $120</td>
+          <td>Pros: cheapest, widely available. Cons: needs maintenance (water), shorter life, spill risk.</td>
+        </tr>
+
+        <tr data-type="mf">
+          <td>
+            <div class="thumb">
+              <img src="https://picsum.photos/seed/mf/400/240" alt="Sealed maintenance-free battery (thumbnail)" onclick="openModal(this.src, 'Sealed / Maintenance-Free (SLA) — sealed lead-acid, no watering.')" />
+              <div class="type-name">Sealed / Maintenance‑Free (SLA)</div>
+            </div>
+          </td>
+          <td>Sealed lead‑acid; no watering. Designed as direct replacements for flooded cells.</td>
+          <td>CCA: ~350–800; Cycle life: ~250–500</td>
+          <td>$60 – $150</td>
+          <td>Pros: low maintenance, safe for many cars. Cons: similar weight and lower cycle life than lithium.</td>
+        </tr>
+
+        <tr data-type="agm">
+          <td>
+            <div class="thumb">
+              <img src="https://picsum.photos/seed/agm/400/240" alt="AGM battery (thumbnail)" onclick="openModal(this.src, 'AGM (Absorbent Glass Mat) — better performance and durability.')" />
+              <div class="type-name">AGM (Absorbent Glass Mat)</div>
+            </div>
+          </td>
+          <td>Lead‑acid variant with glass mats that absorb electrolyte — better performance and durability.</td>
+          <td>CCA: ~400–900; Cycle life: ~400–700; Better high-rate discharge</td>
+          <td>$120 – $350</td>
+          <td>Pros: good CCA, vibration resistance, used in modern cars and start‑stop systems. Cons: pricier, sensitive to overcharge.</td>
+        </tr>
+
+        <tr data-type="gel">
+          <td>
+            <div class="thumb">
+              <img src="https://picsum.photos/seed/gel/400/240" alt="Gel battery (thumbnail)" onclick="openModal(this.src, 'Gel — gelled electrolyte for deep-discharge applications.')" />
+              <div class="type-name">Gel</div>
+            </div>
+          </td>
+          <td>Electrolyte is gelled; used in deep‑discharge applications and some specialty vehicles.</td>
+          <td>CCA: moderate; Cycle life: ~400–800; Good deep discharge tolerance</td>
+          <td>$100 – $300</td>
+          <td>Pros: deep discharge tolerant, leak proof. Cons: poorer high-rate discharge (starting), more expensive than flooded.</td>
+        </tr>
+
+        <tr data-type="efb">
+          <td>
+            <div class="thumb">
+              <img src="https://picsum.photos/seed/efb/400/240" alt="EFB battery (thumbnail)" onclick="openModal(this.src, 'EFB (Enhanced Flooded Battery) — improved flooded design for mild start-stop systems.')" />
+              <div class="type-name">EFB (Enhanced Flooded Battery)</div>
+            </div>
+          </td>
+          <td>Improved flooded design for cars with mild start‑stop systems (cheaper alternative to AGM).</td>
+          <td>CCA: ~400–700; Cycle life: ~300–600</td>
+          <td>$90 – $200</td>
+          <td>Pros: better cycling than standard flooded, cost effective for mild start‑stop. Cons: less durable than AGM in heavy cycling.</td>
+        </tr>
+
+        <tr data-type="startstop">
+          <td>
+            <div class="thumb">
+              <img src="https://picsum.photos/seed/startstop/400/240" alt="Start-stop battery (thumbnail)" onclick="openModal(this.src, 'Start‑Stop Batteries (AGM / EFB) — handle frequent engine stops/starts.')" />
+              <div class="type-name">Start‑Stop Batteries (AGM / EFB)</div>
+            </div>
+          </td>
+          <td>Designed to handle frequent engine stops/starts and higher auxiliary loads in modern cars.</td>
+          <td>CCA: varies; Cycle life: higher than standard; engineered for many short cycles</td>
+          <td>$120 – $400</td>
+          <td>Pros: long service life in start‑stop cars, improved charge acceptance. Cons: more expensive; requires correct battery spec for the vehicle.</td>
+        </tr>
+
+        <tr data-type="deepcycle">
+          <td>
+            <div class="thumb">
+              <img src="https://picsum.photos/seed/deepcycle/400/240" alt="Deep-cycle battery (thumbnail)" onclick="openModal(this.src, 'Deep‑Cycle (Marine / RV) — built for sustained power over long periods.')" />
+              <div class="type-name">Deep‑Cycle (Marine / RV)</div>
+            </div>
+          </td>
+          <td>Built to provide sustained power over long periods (house loads, trolling motors, leisure use).</td>
+          <td>Low CCA; Cycle life: ~300–1000 (depends on chemistry)</td>
+          <td>$100 – $400</td>
+          <td>Pros: long run times, tolerate deep discharge. Cons: not ideal for high CCA starting unless paired with starter battery.</td>
+        </tr>
+
+        <tr data-type="lifepo4">
+          <td>
+            <div class="thumb">
+              <img src="https://picsum.photos/seed/lifepo4/400/240" alt="LiFePO4 battery (thumbnail)" onclick="openModal(this.src, 'LiFePO4 (Lithium Iron Phosphate) — lightweight, long life, fast recharge.')" />
+              <div class="type-name">LiFePO4 (Lithium Iron Phosphate)</div>
+            </div>
+          </td>
+          <td>Lithium chemistry increasingly used for starting and auxiliary applications — lighter, long life.</td>
+          <td>Power‑to‑weight high; Cycle life: ~2000–5000; High energy density; CCA varies by design</td>
+          <td>$180 – $800+</td>
+          <td>Pros: lightweight, long lifespan, fast recharge. Cons: higher upfront cost, needs compatible charging/management (BMS), some cars need reprogramming.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      Tips: Always check your vehicle's owner's manual for the required battery size and minimum CCA. Prices above are approximate retail ranges and vary by brand, capacity, and region.
+    </div>
+
+    <section class="tips">
+      <h3>How to choose — quick checklist</h3>
+      <ul>
+        <li>Verify battery group size and minimum CCA for your car (in the manual).</li>
+        <li>If your car has start‑stop, choose the correct Start‑Stop battery type (AGM or EFB) recommended by the manufacturer.</li>
+        <li>For off‑grid or deep cycling (RV, marine), prefer Deep‑Cycle or LiFePO4 for better lifetime.</li>
+        <li>If you want low weight and long life, LiFePO4 is best but ensure your vehicle's charging system and electronics are compatible.</li>
+        <li>When in doubt, pick a reputable brand and a battery with a good warranty (2–5 years typical).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>Safety & recycling</h3>
+      <p>Handle batteries carefully: they contain acid (lead‑acid) or require a BMS (lithium). Recycle used batteries at collection centers or auto shops — do not throw them in household trash.</p>
+    </section>
+
+    <section>
+      <h3>Image gallery (click thumbnails in the table to enlarge)</h3>
+      <p style="font-size:0.95rem;color:#555;">Images are placeholders. Replace the <code>src</code> URLs with your own photos or brand images if you prefer.</p>
+    </section>
+  </section>
+
+  <footer>
+    <small>Note: This is a general guide for common battery types and typical price/performance characteristics. Actual specifications vary by model and manufacturer. For any installation, follow vehicle manufacturer guidance or consult a technician.</small>
+  </footer>
+
+  <!-- Modal for viewing larger images -->
+  <div id="img-modal" role="dialog" aria-modal="true" aria-hidden="true" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <img id="modal-img" src="" alt="" />
+      <div class="caption" id="modal-caption"></div>
+    </div>
+    <div class="close" aria-label="Close" onclick="closeModal(event)">✕</div>
+  </div>
+
+  <script>
+    function filterType(){
+      var sel = document.getElementById('search').value;
+      var rows = document.querySelectorAll('#batt-table tbody tr');
+      rows.forEach(function(r){
+        if(sel === 'all' || r.getAttribute('data-type') === sel){
+          r.classList.remove('hidden');
+        } else {
+          r.classList.add('hidden');
+        }
+      });
+    }
+
+    function openModal(thumbnailSrc, captionText){
+      // Use larger image by requesting a bigger size from picsum (replace seed path)
+      var largeSrc = thumbnailSrc.replace(/\/400\/240$/, '/1200/720');
+      var modal = document.getElementById('img-modal');
+      document.getElementById('modal-img').src = largeSrc;
+      document.getElementById('modal-img').alt = captionText;
+      document.getElementById('modal-caption').textContent = captionText;
+      modal.style.display = 'flex';
+      modal.setAttribute('aria-hidden', 'false');
+      // allow ESC to close
+      document.addEventListener('keydown', escClose);
+    }
+
+    function closeModal(e){
+      e && e.stopPropagation && e.stopPropagation();
+      var modal = document.getElementById('img-modal');
+      modal.style.display = 'none';
+      modal.setAttribute('aria-hidden', 'true');
+      document.getElementById('modal-img').src = '';
+      document.removeEventListener('keydown', escClose);
+    }
+
+    function escClose(ev){
+      if(ev.key === 'Escape') closeModal(ev);
+    }
+  </script>
+</body>
+</html>
